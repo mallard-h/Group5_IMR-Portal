@@ -1,5 +1,17 @@
 "use client";
 
+/*
+ * File: components/RequireAuth.tsx
+ * Author: Munachi Amadike
+ * Date: December 4th, 2026
+ *
+ * Description:
+ * This component makes sure users are logged in before accessing protected
+ * pages. It checks the authentication status using AuthContext and displays
+ * a loading message while checking. If the user is not logged in, they are
+ * redirected to the login page instead of seeing the protected content.
+ */
+
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";

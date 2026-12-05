@@ -1,3 +1,15 @@
+/*
+ * File: components/Footer.tsx
+ * Author: Noah Stelmack
+ * Date: December 4th, 2026
+ *
+ * Description:
+ * This component displays the footer at the bottom of the application.
+ * It includes general information and contact details for the company.
+ * The footer is included in the main layout so it appears across the
+ * different pages of the application.
+ */
+
 import Image from "next/image";
 export default function Footer() {
 
