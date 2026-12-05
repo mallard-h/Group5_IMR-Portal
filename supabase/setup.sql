@@ -43,4 +43,11 @@ create policy "Admins can delete movies"
 insert into public.movies (title, actors, year) values
   ('The Matrix', array['Keanu Reeves', 'Laurence Fishburne', 'Carrie-Anne Moss'], 1999),
   ('Inception', array['Leonardo DiCaprio', 'Joseph Gordon-Levitt', 'Elliot Page'], 2010),
-  ('Spirited Away', array['Rumi Hiiragi', 'Miyu Irino'], 2001);
+  ('Spirited Away', array['Rumi Hiiragi', 'Miyu Irino'], 2001),
+  ('Interstellar', array['Matthew McConaughey', 'Anne Hathaway', 'Jessica Chastain'], 2014),
+  ('The Dark Knight', array['Christian Bale', 'Heath Ledger', 'Aaron Eckhart'], 2008),
+  ('Pulp Fiction', array['John Travolta', 'Samuel L. Jackson', 'Uma Thurman'], 1994),
+  ('Forrest Gump', array['Tom Hanks', 'Robin Wright', 'Gary Sinise'], 1994),
+  ('Gladiator', array['Russell Crowe', 'Joaquin Phoenix', 'Connie Nielsen'], 2000),
+  ('Jurassic Park', array['Sam Neill', 'Laura Dern', 'Jeff Goldblum'], 1993),
+  ('The Shawshank Redemption', array['Tim Robbins', 'Morgan Freeman', 'Bob Gunton'], 1994);
