@@ -1,8 +1,22 @@
 "use client";
 
+/*
+ * File: app/page.tsx
+ * Author: Noah Stelmack
+ * Date: December 4th, 2026
+ *
+ * Description:
+ * This file contains the main page where users can view the movie collection.
+ * It retrieves the movies from the API and displays them using the MovieCard
+ * component. Admins can add, edit, and delete movies, while regular users
+ * can only view the collection. The page also handles loading messages and
+ * errors when something goes wrong.
+ */
+
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
+import { authSchema } from "@/lib/validateAuth";
 
 export default function LoginPage() {
   const { signIn, signUp } = useAuth();
@@ -15,33 +29,21 @@ export default function LoginPage() {
   const [message, setMessage] = useState("");
   const [submitting, setSubmitting] = useState(false);
 
-  // Returns an error message, or "" if the inputs are fine
-  const validate = () => {
-    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailPattern.test(email.trim())) {
-      return "Please enter a valid email address.";
-    }
-    if (password.length < 6) {
-      return "Password must be at least 6 characters.";
-    }
-    return "";
-  };
-
   const handleSubmit = async (event: React.FormEvent) => {
     event.preventDefault();
     setError("");
     setMessage("");
 
-    const validationError = validate();
-    if (validationError) {
-      setError(validationError);
+    const validation = authSchema.safeParse({ email, password });
+    if (!validation.success) {
+      setError(validation.error.issues[0]?.message ?? "Please check your details.");
       return;
     }
 
     setSubmitting(true);
 
     if (isSignUp) {
-      const result = await signUp(email.trim(), password);
+      const result = await signUp(validation.data.email, validation.data.password);
       if (result.error) {
         setError(result.error);
       } else if (result.needsConfirmation) {
@@ -51,7 +53,7 @@ export default function LoginPage() {
         router.push("/");
       }
     } else {
-      const loginError = await signIn(email.trim(), password);
+      const loginError = await signIn(validation.data.email, validation.data.password);
       if (loginError) {
         setError(loginError);
       } else {

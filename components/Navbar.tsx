@@ -1,4 +1,15 @@
 "use client";
+/*
+ * File: components/Navbar.tsx
+ * Author: Noah Stelmack
+ * Date: December 4th, 2026
+ *
+ * Description:
+ * This component displays the navigation bar at the top of the application.
+ * It includes the company name, a link to the movies page, and the login
+ * or logout options. It also displays the user's email and role when they
+ * are logged in. The logout button uses AuthContext to sign the user out.
+ */
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -16,19 +27,19 @@ export default function Navbar() {
   return (
     <div className="bg-primary p-4 w-full">
       <div className="flex flex-row gap-10 items-center">
-        {/* Company name */}
+        {/* Site name. */}
         <div className="fg-primary text-2xl font-bold font-mono text-decoration-line: underline">
           Internet Movie Rental Co.
         </div>
 
-        {/* Page links */}
+        {/* Main navigation link. */}
         <Link href="/">
           <div className="fg-primary text-xl font-bold font-mono hover:underline">
             Movies
           </div>
         </Link>
 
-        {/* Login / logout section, pushed to the right */}
+        {/* Show the user's account actions. */}
         <div className="ml-auto flex flex-row gap-6 items-center">
           {user ? (
             <>

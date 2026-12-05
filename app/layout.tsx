@@ -1,3 +1,15 @@
+/*
+ * File: app/layout.tsx
+ * Author: Munachi Amadike
+ * Date: December 4th, 2026
+ *
+ * Description:
+ * This file sets up the main layout that is shared across the application.
+ * It includes the navigation bar at the top and the footer at the bottom.
+ * It also wraps the application in AuthProvider so that authentication
+ * information is available throughout the different pages.
+ */
+
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { AuthProvider } from "@/context/AuthContext";

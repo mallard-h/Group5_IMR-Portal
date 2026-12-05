@@ -1,10 +1,23 @@
 "use client";
 
+/*
+ * File: context/AuthContext.tsx
+ * Author: Noah Stelmack
+ * Date: December 4th, 2026
+ *
+ * Description:
+ * This file manages authentication information for the application using
+ * React Context and Supabase. It handles signing in, creating accounts,
+ * signing out, and keeping track of the current user's session and role.
+ * It also makes these authentication functions and details available to
+ * other components through the useAuth hook.
+ */
+
 import { createContext, useContext, useEffect, useState } from "react";
 import type { Session, User } from "@supabase/supabase-js";
 import { supabase } from "@/lib/supabase";
 
-// ---------- Types ----------
+// Context types.
 
 export type Role = "admin" | "user";
 
@@ -26,13 +39,13 @@ interface AuthContextValue {
 
 const AuthContext = createContext<AuthContextValue | undefined>(undefined);
 
-// ---------- Provider ----------
+// Authentication provider.
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [session, setSession] = useState<Session | null>(null);
   const [loading, setLoading] = useState(true);
 
-  // Load the existing session once, then keep it updated on login/logout
+  // Load and track the Supabase session.
   useEffect(() => {
     supabase.auth.getSession().then(({ data }) => {
       setSession(data.session);
@@ -51,7 +64,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const user = session?.user ?? null;
   const role: Role = user?.app_metadata?.role === "admin" ? "admin" : "user";
 
-  // Returns an error message, or null when login succeeded
+  // Return an error message when sign-in fails.
   const signIn = async (email: string, password: string) => {
     const { error } = await supabase.auth.signInWithPassword({
       email,
@@ -90,7 +103,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   );
 }
 
-// ---------- Hook ----------
+// Access the authentication context.
 
 export function useAuth() {
   const context = useContext(AuthContext);
