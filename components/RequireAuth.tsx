@@ -2,7 +2,7 @@
 
 /*
  * File: components/RequireAuth.tsx
- * Author: Noah Stelmack
+ * Author: Munachi Amadike
  * Date: December 4th, 2026
  *
  * Description:
